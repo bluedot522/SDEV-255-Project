@@ -21,6 +21,10 @@
   color: #04d9ff;
 }
 
+.username {
+  margin-left: auto;
+  color: #64748b;
+}
 /*Index / Hero Section */
 .hero {
   max-width: 850px;
@@ -46,3 +50,4 @@
   max-width: 600px;
   margin: 0 auto;
 }
+

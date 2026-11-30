@@ -19,6 +19,10 @@ function About() {
   return <h1>About Our Project</h1>;
 }
 
+function User(props){
+  return <p className="username">Hello, {props.name}</p>
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -26,6 +30,7 @@ function App() {
       <nav className="navbar">
         <Link to="/">Home</Link>
         <Link to="/about">About</Link>
+        <User name = "Group 2"></User>
       </nav>
 
       {/*Route Switcher swaps the content below the navbar */}
