@@ -9,7 +9,7 @@ import "./App.css";
 function Home() {
   return (
     <main className="hero">
-      <h1>Group 2 Project</h1>
+      <h1>Group 1 Project</h1>
       <p>Welcome to our index page</p>
     </main>
   );
