@@ -28,15 +28,15 @@ function App() {
     <BrowserRouter>
       {/*Navigation Bar */}
       <nav className="navbar">
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <User name = "Group 2"></User>
+        <Link to="/SDEV-255-Project/home">Home</Link>
+        <Link to="/SDEV-255-Project/about">About</Link>
+        <User name = "Group 1"></User>
       </nav>
 
       {/*Route Switcher swaps the content below the navbar */}
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
+        <Route path="/SDEV-255-Project/home" element={<Home />} />
+        <Route path="/SDEV-255-Project/about" element={<About />} />
       </Routes>
     </BrowserRouter>
   );
