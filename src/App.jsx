@@ -20,7 +20,10 @@ import UpdateCourse from './UpdateCourse';
 //imported Courses module instead of Home
 
 function About() {
-  return <h1>About Our Project</h1>;
+  return <div>
+    <h1>About Our Project</h1>
+    <p>This is a project for SDEV 255</p>
+  </div>
 }
 
 function User(props){
