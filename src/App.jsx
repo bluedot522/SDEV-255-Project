@@ -6,6 +6,25 @@ import CourseDetails from "./pages/CourseDetails";
 import AddCourse from "./pages/AddCourse";
 import EditCourse from "./pages/EditCourse";
 import "./App.css";
+
+
+function Home() {
+  return (
+    <main className="hero">
+      <h1>Group 1 Project</h1>
+      <p>Welcome to our index page</p>
+    </main>
+  );
+}
+
+function About() {
+  return <h1>About Our Project</h1>;
+}
+
+function User(props){
+  return <p className="username">Hello, {props.name}</p>
+}
+
 function App() {
   const [courses, setCourses] = useState([
     {
@@ -71,50 +90,18 @@ function App() {
   }
   return (
     <BrowserRouter>
-      <nav className="navbar navbar-dark navy-nav mb-4">
-        <div className="container">
-          <Link className="navbar-brand fw-bold" to="/SDEV-255-Project/">
-            Group 1 Course Portal
-          </Link>
-          <div className="d-flex gap-3">
-            <Link className="nav-link text-white" to="/SDEV-255-Project/">
-              Home
-            </Link>
-            <Link className="nav-link text-white" to="/courses">
-              Courses
-            </Link>
-            <Link className="nav-link text-white" to="/add-course">
-              Add Course
-            </Link>
-          </div>
-        </div>
+      {/*Navigation Bar */}
+      <nav className="navbar">
+        <Link to="/SDEV-255-Project/">Home</Link>
+        <Link to="/SDEV-255-Project/about">About</Link>
+        <User name = "Group 1"></User>
       </nav>
 
-      <div className="container pb-5">
-        <Routes>
-          <Route path="/SDEV-255-Project/" element={<Home />} />
-          <Route
-            path="/courses"
-            element={<Courses courses={courses} deleteCourse={deleteCourse} />}
-          />
-          <Route
-            path="/courses/:id"
-            element={
-              <CourseDetails courses={courses} deleteCourse={deleteCourse} />
-            }
-          />
-          <Route
-            path="/add-course"
-            element={<AddCourse addCourse={addCourse} />}
-          />
-          <Route
-            path="/edit-course/:id"
-            element={
-              <EditCourse courses={courses} updateCourse={updateCourse} />
-            }
-          />
-        </Routes>
-      </div>
+      {/*Route Switcher swaps the content below the navbar */}
+      <Routes>
+        <Route path="/SDEV-255-Project/" element={<Home />} />
+        <Route path="/SDEV-255-Project/about" element={<About />} />
+      </Routes>
     </BrowserRouter>
   );
 }
