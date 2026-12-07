@@ -133,3 +133,31 @@
 .btn-edit:hover {
   background-color: #de751f;
 }
+.form-group {
+  margin-bottom: 15px;
+
+}
+.create-course-form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+.create-course-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.update-course-form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+.update-course-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}

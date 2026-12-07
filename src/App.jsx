@@ -44,8 +44,8 @@ function App() {
       <Routes>
         <Route path="/SDEV-255-Project/" element={<Courses />} />
         <Route path="/SDEV-255-Project/about" element={<About />} />
-        <Route path="/SDEV-255-Project/create" element={<CreateCourse />} />
-        <Route path="/SDEV-255-Project/update" element={<UpdateCourse />} />
+        <Route path="/SDEV-255-Project/create-course" element={<CreateCourse />} />
+        <Route path="/SDEV-255-Project/update-course/:id" element={<UpdateCourse />} />
       </Routes>
     </BrowserRouter>
     </div>

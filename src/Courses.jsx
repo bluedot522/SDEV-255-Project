@@ -1,5 +1,6 @@
 import React from 'react';
 import courses from './courses.json'; // Import the course data from the JSON file
+import { Link } from 'react-router-dom';
 
 //create cards to display course data
 //import the course data from the JSON file
@@ -12,7 +13,7 @@ function Courses() {
                 <p>Here are the available courses:</p>
             </div>
             <div className="container">
-                <button className="btn-add">Add Course</button>
+                <Link to="/SDEV-255-Project/create-course" className="btn btn-add">Add Course</Link>
                 <table className="table">
                     <thead>
                         <tr>
@@ -32,7 +33,7 @@ function Courses() {
                                 <td>{course.description}</td>
                                 <td>{course.instructor}</td>
                                 <td>{course.credits}</td>
-                                <td><button className="btn btn-edit">Update</button><button className="btn btn-delete">Delete</button></td>
+                                <td><Link to={`/SDEV-255-Project/update-course/${course.number}`} className="btn btn-edit">Update</Link><Link to={`/SDEV-255-Project/delete-course/${course.number}`} className="btn btn-delete">Delete</Link></td>
                             </tr>
                         ))}
                     </tbody>
