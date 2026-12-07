@@ -1,53 +1,41 @@
-/* Navigation Bar */
-.navbar {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  background-color: var(--navy);
-  padding: 1.25rem 3rem;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+body {
+  background-color: #f4f6f8;
+  color: #162a3a;
 }
 
-.navbar a {
+.navy-nav {
+  background-color: #0f2537;
+  border-bottom: 3px solid #14919b;
+}
+
+.navy-box {
+  background-color: #0f2537;
   color: #ffffff;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 1rem;
-  letter-spacing: 0.5px;
-  transition: color 0.2s ease;
+  border-left: 4px solid #14919b;
 }
 
-.navbar a:hover {
-  color: #04d9ff;
+.btn-navy {
+  background-color: #0f2537;
+  color: #ffffff;
+  border: none;
 }
 
-.username {
-  margin-left: auto;
-  color: var(--text-muted);
-}
-/*Index / Hero Section */
-.hero {
-  max-width: 850px;
-  margin: 4rem auto;
-  padding: 4rem 2.5rem;
-  background-color: #ffffff;
-  border-radius: 8px;
-  border-bottom: 50px groove #04d9ff;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-  text-align: center;
+.btn-navy:hover {
+  background-color: #1b3b56;
+  color: #ffffff;
 }
 
-.hero h1 {
-  font-size: 2.75rem;
-  color: var(--navy);
-  margin-bottom: 1rem;
-  letter-spacing: -0.5px;
+.btn-turquoise {
+  background-color: #14919b;
+  color: #ffffff;
+  border: none;
 }
 
-.hero p {
-  font-size: 1.15rem;
-  color: var(--text-muted);
-  max-width: 600px;
-  margin: 0 auto;
+.btn-turquoise:hover {
+  background-color: #0f767e;
+  color: #ffffff;
 }
 
+.course-card {
+  border-top: 3px solid #14919b;
+}
