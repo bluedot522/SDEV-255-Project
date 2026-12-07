@@ -1,6 +1,7 @@
 
 :root {
   --navy: #0f172a;
+  --blue: #00788e;
   --bg-light: #f8fafc;
   --text-dark: #1e293b;
   --text-muted: #64748b;
@@ -17,5 +18,6 @@ body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-light);
   color: var(--text-dark);
+
   line-height: 1.6;
 }

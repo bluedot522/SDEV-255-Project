@@ -27,7 +27,7 @@
 }
 /*Index / Hero Section */
 .hero {
-  max-width: 850px;
+  max-width: 1500px;
   margin: 4rem auto;
   padding: 4rem 2.5rem;
   background-color: #ffffff;
@@ -51,3 +51,85 @@
   margin: 0 auto;
 }
 
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+}
+.table th, .table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+.table th {
+  background-color: var(--navy);
+  color: #fff;
+}
+
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.btn-add {
+  background-color: rgb(2, 121, 71);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+  float:right;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-add:hover {
+  background-color: #04d9ff;
+}
+
+.btn{
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  padding: 10px 10px;
+  margin-right: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+.btn:hover {
+  background-color: #04d9ff;
+}
+.btn-delete {
+  background-color: #be2621;
+  color: var(--bg-light);
+  border: none;
+  padding: 10px 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+.btn-delete:hover {
+  background-color: #ff5f59;
+}
+.btn-edit {
+  background-color: #3a54e7;
+  color: var(--bg-light);
+  border: none;
+  padding: 10px 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+.btn-edit:hover {
+  background-color: #de751f;
+}
