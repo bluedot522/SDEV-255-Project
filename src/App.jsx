@@ -80,10 +80,10 @@ function App() {
             <Link className="nav-link text-white" to="/SDEV-255-Project/">
               Home
             </Link>
-            <Link className="nav-link text-white" to="/courses">
+            <Link className="nav-link text-white" to="/SDEV-255-Project/courses">
               Courses
             </Link>
-            <Link className="nav-link text-white" to="/add-course">
+            <Link className="nav-link text-white" to="/SDEV-255-Project/add-course">
               Add Course
             </Link>
           </div>
