@@ -4,7 +4,7 @@ function Courses({ courses, deleteCourse }) {
     <div>
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h2>Available Courses</h2>
-        <Link to="/add-course" className="btn btn-turquoise">
+        <Link to="/SDEV-255-Project/add-course" className="btn btn-turquoise">
           + Add Course
         </Link>
       </div>
@@ -23,13 +23,13 @@ function Courses({ courses, deleteCourse }) {
 
                 <div className="d-flex gap-2 mt-2">
                   <Link
-                    to={`/courses/${course.id}`}
+                    to={`/SDEV-255-Project/courses/${course.id}`}
                     className="btn btn-navy btn-sm"
                   >
                     View
                   </Link>
                   <Link
-                    to={`/edit-course/${course.id}`}
+                    to={`/SDEV-255-Project/edit-course/${course.id}`}
                     className="btn btn-outline-secondary btn-sm"
                   >
                     Edit

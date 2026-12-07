@@ -16,7 +16,7 @@ function AddCourse({ addCourse }) {
       credits: Number(credits),
       description,
     });
-    navigate("/courses");
+    navigate("/SDEV-255-Project/courses");
   }
   return (
     <div className="card course-card p-4" style={{ maxWidth: "600px" }}>

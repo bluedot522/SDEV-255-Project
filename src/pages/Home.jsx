@@ -8,10 +8,10 @@ function Home() {
         View available courses or add and manage classes for the semester.
       </p>
       <div className="d-flex gap-2">
-        <Link to="/courses" className="btn btn-turquoise">
+        <Link to="/SDEV-255-Project/courses" className="btn btn-turquoise">
           View Courses
         </Link>
-        <Link to="/add-course" className="btn btn-outline-light">
+        <Link to="/SDEV-255-Project/add-course" className="btn btn-outline-light">
           Add a Course
         </Link>
       </div>

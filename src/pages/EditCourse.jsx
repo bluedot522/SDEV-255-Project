@@ -94,7 +94,7 @@ function EditCourse({ courses, updateCourse }) {
           <button type="submit" className="btn btn-navy">
             Save Changes
           </button>
-          <Link to="/courses" className="btn btn-outline-secondary">
+          <Link to="/SDEV-255-Project/courses" className="btn btn-outline-secondary">
             Cancel
           </Link>
         </div>

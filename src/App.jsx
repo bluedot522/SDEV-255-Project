@@ -94,21 +94,21 @@ function App() {
         <Routes>
           <Route path="/SDEV-255-Project/" element={<Home />} />
           <Route
-            path="/courses"
+            path="/SDEV-255-Project/courses"
             element={<Courses courses={courses} deleteCourse={deleteCourse} />}
           />
           <Route
-            path="/courses/:id"
+            path="/SDEV-255-Project/courses/:id"
             element={
               <CourseDetails courses={courses} deleteCourse={deleteCourse} />
             }
           />
           <Route
-            path="/add-course"
+            path="/SDEV-255-Project/add-course"
             element={<AddCourse addCourse={addCourse} />}
           />
           <Route
-            path="/edit-course/:id"
+            path="/SDEV-255-Project/edit-course/:id"
             element={
               <EditCourse courses={courses} updateCourse={updateCourse} />
             }

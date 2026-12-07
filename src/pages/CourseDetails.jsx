@@ -8,7 +8,7 @@ function CourseDetails({ courses, deleteCourse }) {
     return (
       <div>
         <p>Course not found.</p>
-        <Link to="/courses" className="btn btn-navy">
+        <Link to="/SDEV-255-Project/courses" className="btn btn-navy">
           Back to Courses
         </Link>
       </div>
@@ -17,7 +17,7 @@ function CourseDetails({ courses, deleteCourse }) {
 
   function handleDelete() {
     deleteCourse(course.id);
-    navigate("/courses");
+    navigate("/SDEV-255-Project/courses");
   }
 
   return (
@@ -35,10 +35,10 @@ function CourseDetails({ courses, deleteCourse }) {
       </p>
 
       <div className="d-flex gap-2 mt-3">
-        <Link to="/courses" className="btn btn-outline-secondary">
+        <Link to="/SDEV-255-Project/courses" className="btn btn-outline-secondary">
           Back
         </Link>
-        <Link to={`/edit-course/${course.id}`} className="btn btn-navy">
+        <Link to={`/SDEV-255-Project/edit-course/${course.id}`} className="btn btn-navy">
           Edit
         </Link>
         <button className="btn btn-outline-danger" onClick={handleDelete}>
