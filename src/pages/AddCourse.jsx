@@ -1,5 +1,6 @@
 import {useState} from "react";
 import {useNavigate, Link} from "react-router-dom";
+import axios from "axios";
 function AddCourse({ addCourse }) {
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
@@ -7,15 +8,21 @@ function AddCourse({ addCourse }) {
   const [credits, setCredits] = useState(3);
   const [description, setDescription] = useState("");
   const navigate = useNavigate();
+
+  //creat a post request to the server to add a new course to the database
+
+  //async function addSong(){
+
   function handleSubmit(e) {
     e.preventDefault();
-    addCourse({
+    const newCourse = {
       code,
       name,
       subjectArea,
       credits: Number(credits),
       description,
-    });
+    };
+    addCourse(newCourse);
     navigate("/SDEV-255-Project/courses");
   }
   return (
