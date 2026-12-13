@@ -24,16 +24,18 @@ function EditCourse({ courses, updateCourse }) {
     );
   }
 
+
   function handleSubmit(e) {
     e.preventDefault();
-    updateCourse({
+    const updatedCourse = {
       id: course.id,
       code,
       name,
       subjectArea,
       credits: Number(credits),
       description,
-    });
+    };
+    updateCourse(updatedCourse)
     navigate("/courses");
   }
 

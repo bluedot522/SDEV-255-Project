@@ -1,6 +1,5 @@
 import {useState} from "react";
 import {useNavigate, Link} from "react-router-dom";
-import axios from "axios";
 function AddCourse({ addCourse }) {
   const [code, setCode] = useState("");
   const [name, setName] = useState("");
@@ -9,11 +8,11 @@ function AddCourse({ addCourse }) {
   const [description, setDescription] = useState("");
   const navigate = useNavigate();
 
-  //creat a post request to the server to add a new course to the database
+  //create a post request to the server to add a new course to the database
 
   //async function addSong(){
 
-  function handleSubmit(e) {
+function handleSubmit(e) {
     e.preventDefault();
     const newCourse = {
       code,
@@ -23,8 +22,25 @@ function AddCourse({ addCourse }) {
       description,
     };
     addCourse(newCourse);
-    navigate("/SDEV-255-Project/courses");
+   navigate("/SDEV-255-Project/courses");
+}
+
+  function addCourse(newCourse) {
+    const response = fetch("https://sdev-255-project.onrender.com/api/courses",{
+    method: "POST",
+    headers: {"Content-Type" : "application/json"},
+      body: JSON.stringify(newCourse)
+  })
+  if (response.ok){
+    const results = response.json()
+    alert("Course successfully added: " + results._id)
+    }
+    else{
+      alert("Error. Cannot add course.")
+      console.log(newCourse.code)
   }
+  }
+
   return (
     <div className="card course-card p-4" style={{ maxWidth: "600px" }}>
       <h2 className="mb-3">Add Course</h2>
