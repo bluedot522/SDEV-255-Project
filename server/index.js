@@ -13,6 +13,15 @@ app.use(express.json());
 const router = express()
 express.Router()
 
+router.get("/", async(req, res) =>{
+  try{
+    res.send("hello!")
+  }
+  catch(err){
+    console.log(err)
+  }
+})
+
 router.get("/courses", async(req, res) =>{
   try{
     const courses = await CourseModel.find({})
