@@ -13,7 +13,9 @@ app.use(express.json());
 const router = express()
 express.Router()
 
-router.get("/", async(req, res) =>{
+// uncertain whether these routes work with the data
+
+router.get("/courses", async(req, res) =>{
   try{
     res.send("hello!")
   }

@@ -24,6 +24,7 @@ function EditCourse({ courses, updateCourse }) {
     );
   }
 
+//form submit handler
 
   function handleSubmit(e) {
     e.preventDefault();

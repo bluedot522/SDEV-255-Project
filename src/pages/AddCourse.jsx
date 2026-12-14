@@ -25,6 +25,8 @@ function handleSubmit(e) {
    navigate("/SDEV-255-Project/courses");
 }
 
+//untested and unfinished add course functionality that connects to the express server
+
   function addCourse(newCourse) {
     const response = fetch("https://sdev-255-project.onrender.com/api/courses",{
     method: "POST",

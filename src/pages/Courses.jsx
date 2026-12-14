@@ -9,6 +9,8 @@ function Courses({ courses, deleteCourse }) {
         </Link>
       </div>
 
+{/* Please update so data is mapped to database and not the example courses */}
+
       <div className="row g-3">
         {courses.map((course) => (
           <div className="col-md-4" key={course.id}>

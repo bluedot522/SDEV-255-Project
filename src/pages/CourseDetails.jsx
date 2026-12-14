@@ -15,6 +15,9 @@ function CourseDetails({ courses, deleteCourse }) {
     );
   }
 
+  //untested and unfinished add course functionality that deletes an entry
+  //must have handling for individual course id somehow
+
   async function handleDelete(courseID) {
     deleteCourse(course.id);
     navigate("/SDEV-255-Project/courses");

@@ -58,6 +58,9 @@ function App() {
     },
   ]);
 
+  //what does this do? seems to accept information from the form being passed in
+  //make this display the database courses instead
+
   function addCourse(newCourse) {
     setCourses([...courses, { ...newCourse, id: Date.now() }]);
   }
@@ -77,6 +80,8 @@ function App() {
     setCourses(courses.filter((c) => String(c.id) !== String(id)));
   }
 
+  //unfinished attempt at getting database courses
+  
   async function getAllCourses(){
     const response = await fetch("https://sdev-255-project.onrender.com/api/courses")
     const courses = await response.json()
