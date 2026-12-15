@@ -61,13 +61,27 @@ function App() {
   function addCourse(newCourse) {
     setCourses([...courses, { ...newCourse, id: Date.now() }]);
   }
-  function updateCourse(updated) {
+  function updateCourse(updatedCourse) {
     setCourses(
-      courses.map((c) => (String(c.id) === String(updated.id) ? updated : c)),
+      courses.map((c) => (String(c.id) === String(updatedCourse.id) ? updatedCourse : c)),
     );
   }
-  function deleteCourse(id) {
+  async function deleteCourse(id) {
+    const courseID = id
+    const response = await fetch("https://sdev-255-project.onrender.com/api/courses" + courseID,{
+      method: "DELETE"
+    })
+    if(response.ok){
+      alert("Deleted course.")
+    }
     setCourses(courses.filter((c) => String(c.id) !== String(id)));
+  }
+
+  async function getAllCourses(){
+    const response = await fetch("https://sdev-255-project.onrender.com/api/courses")
+    const courses = await response.json()
+
+    setCourses([courses])
   }
   return (
     <BrowserRouter>

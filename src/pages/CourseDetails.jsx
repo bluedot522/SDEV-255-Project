@@ -15,7 +15,7 @@ function CourseDetails({ courses, deleteCourse }) {
     );
   }
 
-  function handleDelete() {
+  async function handleDelete(courseID) {
     deleteCourse(course.id);
     navigate("/SDEV-255-Project/courses");
   }
@@ -41,7 +41,7 @@ function CourseDetails({ courses, deleteCourse }) {
         <Link to={`/SDEV-255-Project/edit-course/${course.id}`} className="btn btn-navy">
           Edit
         </Link>
-        <button className="btn btn-outline-danger" onClick={handleDelete}>
+        <button className="btn btn-outline-danger" onClick={handleDelete(course.id)}>
           Delete
         </button>
       </div>

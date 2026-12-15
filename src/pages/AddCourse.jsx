@@ -7,17 +7,40 @@ function AddCourse({ addCourse }) {
   const [credits, setCredits] = useState(3);
   const [description, setDescription] = useState("");
   const navigate = useNavigate();
-  function handleSubmit(e) {
+
+  //create a post request to the server to add a new course to the database
+
+  //async function addSong(){
+
+function handleSubmit(e) {
     e.preventDefault();
-    addCourse({
+    const newCourse = {
       code,
       name,
       subjectArea,
       credits: Number(credits),
       description,
-    });
-    navigate("/SDEV-255-Project/courses");
+    };
+    addCourse(newCourse);
+   navigate("/SDEV-255-Project/courses");
+}
+
+  function addCourse(newCourse) {
+    const response = fetch("https://sdev-255-project.onrender.com/api/courses",{
+    method: "POST",
+    headers: {"Content-Type" : "application/json"},
+      body: JSON.stringify(newCourse)
+  })
+  if (response.ok){
+    const results = response.json()
+    alert("Course successfully added: " + results._id)
+    }
+    else{
+      alert("Error. Cannot add course.")
+      console.log(newCourse.code)
   }
+  }
+
   return (
     <div className="card course-card p-4" style={{ maxWidth: "600px" }}>
       <h2 className="mb-3">Add Course</h2>
