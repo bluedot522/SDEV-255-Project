@@ -1,9 +1,11 @@
 const mongoose = require('mongoose');
 const CourseSchema = new mongoose.Schema({
     code: {
-    type: Number,
+    type: String,
     required: true,
-    unique: true
+    unique: true,
+    sparse: true,
+    trim: true
   },
   name: {
     type: String,

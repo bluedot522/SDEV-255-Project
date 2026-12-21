@@ -15,18 +15,22 @@ function EditCourse({ courses, updateCourse }) {
   const [description, setDescription] = useState(
     course ? course.description : "",
   );
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   if (!course) {
     return (
-      <Link to="/courses" className="btn btn-navy">
+      <Link to="/SDEV-255-Project/courses" className="btn btn-navy">
         Course not found — Back
       </Link>
     );
   }
 
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
+    setBusy(true);
     const updatedCourse = {
       id: course.id,
       code,
@@ -35,13 +39,20 @@ function EditCourse({ courses, updateCourse }) {
       credits: Number(credits),
       description,
     };
-    updateCourse(updatedCourse)
-    navigate("/courses");
+    try {
+      await updateCourse(updatedCourse);
+      navigate("/SDEV-255-Project/courses");
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
     <div className="card course-card p-4" style={{ maxWidth: "600px" }}>
       <h2 className="mb-3">Edit Course</h2>
+      {error && <p className="text-danger" role="alert">{error}</p>}
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label className="form-label">Course Code</label>
@@ -93,8 +104,8 @@ function EditCourse({ courses, updateCourse }) {
           />
         </div>
         <div className="d-flex gap-2">
-          <button type="submit" className="btn btn-navy">
-            Save Changes
+          <button type="submit" className="btn btn-navy" disabled={busy}>
+            {busy ? "Saving…" : "Save Changes"}
           </button>
           <Link to="/SDEV-255-Project/courses" className="btn btn-outline-secondary">
             Cancel

@@ -6,14 +6,14 @@ function AddCourse({ addCourse }) {
   const [subjectArea, setSubjectArea] = useState("");
   const [credits, setCredits] = useState(3);
   const [description, setDescription] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
 
-  //create a post request to the server to add a new course to the database
-
-  //async function addSong(){
-
-function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setError("");
+    setBusy(true);
     const newCourse = {
       code,
       name,
@@ -21,29 +21,20 @@ function handleSubmit(e) {
       credits: Number(credits),
       description,
     };
-    addCourse(newCourse);
-   navigate("/SDEV-255-Project/courses");
-}
-
-  function addCourse(newCourse) {
-    const response = fetch("https://sdev-255-project.onrender.com/api/courses",{
-    method: "POST",
-    headers: {"Content-Type" : "application/json"},
-      body: JSON.stringify(newCourse)
-  })
-  if (response.ok){
-    const results = response.json()
-    alert("Course successfully added: " + results._id)
+    try {
+      await addCourse(newCourse);
+      navigate("/SDEV-255-Project/courses");
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setBusy(false);
     }
-    else{
-      alert("Error. Cannot add course.")
-      console.log(newCourse.code)
-  }
   }
 
   return (
     <div className="card course-card p-4" style={{ maxWidth: "600px" }}>
       <h2 className="mb-3">Add Course</h2>
+      {error && <p className="text-danger" role="alert">{error}</p>}
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label className="form-label">Course Code</label>
@@ -95,10 +86,10 @@ function handleSubmit(e) {
           />
         </div>
         <div className="d-flex gap-2">
-          <button type="submit" className="btn btn-turquoise">
-            Create Course
+          <button type="submit" className="btn btn-turquoise" disabled={busy}>
+            {busy ? "Saving…" : "Create Course"}
           </button>
-          <Link to="/courses" className="btn btn-outline-secondary">
+          <Link to="/SDEV-255-Project/courses" className="btn btn-outline-secondary">
             Cancel
           </Link>
         </div>
