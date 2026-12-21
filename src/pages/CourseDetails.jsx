@@ -1,5 +1,7 @@
 import {useParams, useNavigate, Link} from "react-router-dom";
 
+//declares variables and populates course details on the page
+
 function CourseDetails({ courses, deleteCourse }) {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -15,9 +17,16 @@ function CourseDetails({ courses, deleteCourse }) {
     );
   }
 
-  async function handleDelete(courseID) {
-    deleteCourse(course.id);
-    navigate("/SDEV-255-Project/courses");
+  
+  //function handling course deletion
+
+  async function handleDelete() {
+    try {
+      await deleteCourse(course.id);
+      navigate("/SDEV-255-Project/courses");
+    } catch (error) {
+      alert(error.message);
+    }
   }
 
   return (
@@ -41,7 +50,7 @@ function CourseDetails({ courses, deleteCourse }) {
         <Link to={`/SDEV-255-Project/edit-course/${course.id}`} className="btn btn-navy">
           Edit
         </Link>
-        <button className="btn btn-outline-danger" onClick={handleDelete(course.id)}>
+        <button className="btn btn-outline-danger" onClick={handleDelete}>
           Delete
         </button>
       </div>

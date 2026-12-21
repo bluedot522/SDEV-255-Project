@@ -9,6 +9,8 @@ function Courses({ courses, deleteCourse }) {
         </Link>
       </div>
 
+{/* course data is no longer mapped from a file to the course page. all courses draw from the mongodb database */}
+
       <div className="row g-3">
         {courses.map((course) => (
           <div className="col-md-4" key={course.id}>

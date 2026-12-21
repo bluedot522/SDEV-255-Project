@@ -18,25 +18,29 @@ function EditCourse({ courses, updateCourse }) {
 
   if (!course) {
     return (
-      <Link to="/courses" className="btn btn-navy">
+      <Link to="/SDEV-255-Project/courses" className="btn btn-navy">
         Course not found — Back
       </Link>
     );
   }
 
+//form submit handler
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    const updatedCourse = {
-      id: course.id,
-      code,
-      name,
-      subjectArea,
-      credits: Number(credits),
-      description,
-    };
-    updateCourse(updatedCourse)
-    navigate("/courses");
+    try {
+      await updateCourse({
+        id: course.id,
+        code,
+        name,
+        subjectArea,
+        credits: Number(credits),
+        description,
+      });
+      navigate("/SDEV-255-Project/courses");
+    } catch (error) {
+      alert(error.message);
+    }
   }
 
   return (

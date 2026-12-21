@@ -39,3 +39,77 @@ body {
 .course-card {
   border-top: 3px solid #14919b;
 }
+
+.login-layout {
+  min-height: calc(100vh - 150px);
+  display: grid;
+  place-items: center;
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 460px;
+  padding: 2.25rem;
+  background: #ffffff;
+  border: 1px solid #dde5ea;
+  border-top: 4px solid #14919b;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(15, 37, 55, 0.08);
+}
+
+.login-eyebrow {
+  margin-bottom: 0.25rem;
+  color: #14919b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.login-title {
+  margin: 0;
+  color: #0f2537;
+  font-size: 2rem;
+}
+
+.login-copy {
+  margin: 0.5rem 0 1.5rem;
+  color: #64748b;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 5.25rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #0f767e;
+  font-weight: 700;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #0f767e;
+  font-weight: 700;
+  padding: 0;
+}
+
+@media (max-width: 576px) {
+  .login-layout {
+    min-height: calc(100vh - 180px);
+  }
+
+  .login-panel {
+    padding: 1.5rem;
+  }
+}
