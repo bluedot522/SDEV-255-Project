@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
-const User = require('./models/Users');
+const User = require('./models/User');
 const connectDB = require('./db');
 
 async function createTeacher() {
@@ -16,7 +16,7 @@ async function createTeacher() {
     await connectDB();
 
     const hashedPassword = await bcrypt.hash(password, 12);
-    await User.create({ username, email, password: hashedPassword, role: 'teacher' });
+    await User.create({ username, email, passwordHash: hashedPassword, role: 'teacher' });
     console.log(`Teacher account created: ${username}`);
 }
 

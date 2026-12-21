@@ -29,6 +29,8 @@ function Courses({ courses, deleteCourse, isTeacher }) {
       {error && <p role="alert" className="text-danger">{error}</p>}
       {courses.length === 0 && <p>No courses available.</p>}
 
+{/* course data is no longer mapped from a file to the course page. all courses draw from the mongodb database */}
+
       <div className="row g-3">
         {courses.map((course) => (
           <div className="col-md-4" key={course.id}>

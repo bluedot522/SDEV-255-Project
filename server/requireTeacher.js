@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const User = require('./models/Users');
+const User = require('./models/User');
 
 async function requireTeacher(req, res, next) {
     const authorization = req.headers.authorization;
@@ -12,7 +12,7 @@ async function requireTeacher(req, res, next) {
         const decoded = jwt.verify(token, process.env.JWT_SECRET, {
             algorithms: ['HS256']
         });
-        const user = await User.findById(decoded.id).select('role');
+        const user = await User.findById(decoded.sub || decoded.id).select('role');
 
         if (!user || user.role !== 'teacher') {
             return res.status(403).json({ error: 'Teacher access required' });

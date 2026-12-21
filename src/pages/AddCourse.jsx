@@ -6,14 +6,13 @@ function AddCourse({ addCourse }) {
   const [subjectArea, setSubjectArea] = useState("");
   const [credits, setCredits] = useState(3);
   const [description, setDescription] = useState("");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
 
-  async function handleSubmit(e) {
+
+  //function handling submission of course data to mongodb and returns to the course page at the end
+
+async function handleSubmit(e) {
     e.preventDefault();
-    setError("");
-    setBusy(true);
     const newCourse = {
       code,
       name,
@@ -25,16 +24,15 @@ function AddCourse({ addCourse }) {
       await addCourse(newCourse);
       navigate("/SDEV-255-Project/courses");
     } catch (error) {
-      setError(error.message);
-    } finally {
-      setBusy(false);
+      alert(error.message);
     }
-  }
+}
+
+//this represents the add course form and the javascript functionality within
 
   return (
     <div className="card course-card p-4" style={{ maxWidth: "600px" }}>
       <h2 className="mb-3">Add Course</h2>
-      {error && <p className="text-danger" role="alert">{error}</p>}
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label className="form-label">Course Code</label>
@@ -86,8 +84,8 @@ function AddCourse({ addCourse }) {
           />
         </div>
         <div className="d-flex gap-2">
-          <button type="submit" className="btn btn-turquoise" disabled={busy}>
-            {busy ? "Saving…" : "Create Course"}
+          <button type="submit" className="btn btn-turquoise">
+            Create Course
           </button>
           <Link to="/SDEV-255-Project/courses" className="btn btn-outline-secondary">
             Cancel
