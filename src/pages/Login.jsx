@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-function Login() {
+function Login({ apiBase, onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -13,10 +13,7 @@ function Login() {
   const navigate = useNavigate();
 
   //operator that determines whether to use localhost or the live environment
-  const API_BASE =
-    (window.location.hostname === "localhost"
-      ? "http://localhost:3000/api"
-      : "https://sdev-255-project.onrender.com/api");
+  const API_BASE = apiBase;
 
     
 // error handling for returned json. if blank ignore but if isn't json then it doesn't work
@@ -38,7 +35,7 @@ function Login() {
     event.preventDefault();
 
     if (!email.trim() || !password) {
-      setError("Enter your email and password.");
+      setError("Enter your email or username and password.");
       return;
     }
 
@@ -66,10 +63,8 @@ function Login() {
 
       // puts signin things into local storage
 
-      const storage = remember ? localStorage : sessionStorage;
-      storage.setItem("coursePortalToken", data.token);
-      storage.setItem("coursePortalUser", JSON.stringify(data.user));
-      window.location.assign("/SDEV-255-Project/");
+      onLogin(data, remember);
+      navigate("/SDEV-255-Project/courses", { replace: true });
     } catch (requestError) {
       setError(requestError.message);
     } finally {
@@ -113,15 +108,15 @@ function Login() {
             </div>
           )}
           <div className="mb-3">
-            <label htmlFor="email" className="form-label">Email address</label>
+          <label htmlFor="email" className="form-label">{isRegistering ? "Email address" : "Email or username"}</label>
             <input
               id="email"
-              type="email"
+              type={isRegistering ? "email" : "text"}
               className="form-control form-control-lg"
               placeholder="name@example.com"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              autoComplete="email"
+              autoComplete={isRegistering ? "email" : "username"}
               required
             />
           </div>
@@ -136,7 +131,7 @@ function Login() {
                 placeholder="Enter your password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                autoComplete="current-password"
+                autoComplete={isRegistering ? "new-password" : "current-password"}
                 required
               />
               <button

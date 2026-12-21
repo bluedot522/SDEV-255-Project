@@ -11,12 +11,10 @@ function App() {
   const [token, setToken] = useState(() =>
     localStorage.getItem("coursePortalToken") || sessionStorage.getItem("coursePortalToken") || "",
   );
-  const [user, setUser] = useState(() => {
-    const storedUser = localStorage.getItem("coursePortalUser") || sessionStorage.getItem("coursePortalUser");
-    if (!storedUser) return null;
-    try { return JSON.parse(storedUser); } catch { return null; }
-  });
-  const [courses, setCourses] = useState([]);
+  const [user, setUser] = useState(null);
+  const [courses, setCourses] = useState(null);
+  const [loadError, setLoadError] = useState("");
+  const isTeacher = user?.role === "teacher";
 
   function handleLogout() {
     setToken("");
@@ -27,35 +25,49 @@ function App() {
     sessionStorage.removeItem("coursePortalUser");
   }
 
-  function ProtectedRoute({ children }) {
-    return token ? children : <Navigate to="/SDEV-255-Project/login" replace />;
+  function handleLogin(data, remember) {
+    handleLogout();
+    const storage = remember ? localStorage : sessionStorage;
+    storage.setItem("coursePortalToken", data.token);
+    storage.setItem("coursePortalUser", JSON.stringify(data.user));
+    setToken(data.token);
+    setUser(data.user);
   }
 
   //what does this do? seems to accept information from the form being passed in
   //make this display the database courses instead
 
-  const API_BASE = import.meta.env.VITE_API_URL ||
+  const API_BASE = (import.meta.env.VITE_API_URL ||
     (window.location.hostname === "localhost"
       ? "http://localhost:3000/api"
-      : "https://sdev-255-project.onrender.com/api");
+      : "https://sdev-255-project.onrender.com/api")).replace(/\/$/, "").replace(/(?:\/api)?$/, "/api");
 
   const authHeaders = () => ({
     "Content-Type": "application/json",
     Authorization: `Bearer ${token}`,
   });
 
-  const normalizeCourse = (course) => ({ ...course, id: course.id || course._id });
+  const normalizeCourse = (course) => ({ ...course, id: course.id || course._id, code: course.code ?? "" });
 
   async function api(path, options = {}) {
     const response = await fetch(`${API_BASE}${path}`, options);
     const data = response.status === 204 ? null : await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
+    if (!response.ok) throw new Error(data.message || data.error || `Request failed (${response.status})`);
     return data;
   }
 
   useEffect(() => {
-    api("/courses").then((data) => setCourses(data.map(normalizeCourse))).catch(console.error);
+    api("/courses").then((data) => setCourses(data.map(normalizeCourse))).catch(error => setLoadError(error.message));
   }, []);
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    api("/auth/me", { headers: { Authorization: `Bearer ${token}` } })
+      .then(data => { if (active) setUser(data.user); })
+      .catch(() => { if (active) handleLogout(); });
+    return () => { active = false; };
+  }, [token]);
 
   async function addCourse(course) {
     const saved = normalizeCourse(await api("/courses", {
@@ -78,6 +90,7 @@ function App() {
     });
     setCourses((current) => current.filter((course) => course.id !== id));
   }
+  const courseStatus = loadError ? <p role="alert" className="text-danger">{loadError}</p> : <p role="status">Loading courses…</p>;
   return (
     <BrowserRouter>
       <nav className="navbar navbar-dark navy-nav mb-4">
@@ -92,12 +105,12 @@ function App() {
             <Link className="nav-link text-white" to="/SDEV-255-Project/courses">
               Courses
             </Link>
-            <Link className="nav-link text-white" to="/SDEV-255-Project/add-course">
+            {isTeacher && <Link className="nav-link text-white" to="/SDEV-255-Project/add-course">
               Add Course
-            </Link>
+            </Link>}
             {token ? (
               <button className="nav-link text-white border-0 bg-transparent" type="button" onClick={handleLogout}>
-                Logout{user?.email ? ` (${user.email})` : ""}
+                Logout{user?.role ? ` (${user.role})` : ""}
               </button>
             ) : (
               <Link className="nav-link text-white" to="/SDEV-255-Project/login">
@@ -110,28 +123,28 @@ function App() {
 
       <div className="container pb-5">
         <Routes>
-          <Route path="/SDEV-255-Project/" element={<Home />} />
+          <Route path="/SDEV-255-Project/" element={<Home isTeacher={isTeacher} />} />
           <Route
             path="/SDEV-255-Project/courses"
-            element={<Courses courses={courses} deleteCourse={deleteCourse} />}
+            element={courses === null ? courseStatus : <Courses courses={courses} deleteCourse={deleteCourse} isTeacher={isTeacher} />}
           />
           <Route
             path="/SDEV-255-Project/courses/:id"
             element={
-              <CourseDetails courses={courses} deleteCourse={deleteCourse} />
+              courses === null ? courseStatus : <CourseDetails courses={courses} deleteCourse={deleteCourse} isTeacher={isTeacher} />
             }
           />
           <Route
             path="/SDEV-255-Project/add-course"
-            element={<ProtectedRoute><AddCourse addCourse={addCourse} /></ProtectedRoute>}
+            element={token && !user ? <p role="status">Checking session…</p> : isTeacher ? (courses === null ? courseStatus : <AddCourse addCourse={addCourse} />) : <Navigate to="/SDEV-255-Project/courses" replace />}
           />
           <Route
             path="/SDEV-255-Project/edit-course/:id"
             element={
-              <ProtectedRoute><EditCourse courses={courses} updateCourse={updateCourse} /></ProtectedRoute>
+              token && !user ? <p role="status">Checking session…</p> : isTeacher ? (courses === null ? courseStatus : <EditCourse courses={courses} updateCourse={updateCourse} />) : <Navigate to="/SDEV-255-Project/courses" replace />
             }
           />
-          <Route path="/SDEV-255-Project/login" element={<Login />} />
+          <Route path="/SDEV-255-Project/login" element={user ? <Navigate to="/SDEV-255-Project/courses" replace /> : <Login apiBase={API_BASE} onLogin={handleLogin} />} />
         </Routes>
       </div>
     </BrowserRouter>
