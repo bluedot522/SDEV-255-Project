@@ -1,92 +1,82 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router-dom";
 import Home from "./pages/Home";
 import Courses from "./pages/Courses";
 import CourseDetails from "./pages/CourseDetails";
 import AddCourse from "./pages/AddCourse";
 import EditCourse from "./pages/EditCourse";
+import Login from "./pages/Login";
 import "./App.css";
 function App() {
-  const [courses, setCourses] = useState([
-    {
-      id: 1,
-      code: "SDEV 100",
-      name: "Web Development",
-      subjectArea: "Software Development",
-      credits: 3,
-      description: "Frontend and backend fundamentals for building web apps.",
-    },
-    {
-      id: 2,
-      code: "AI 101",
-      name: "Artificial Intelligence",
-      subjectArea: "Artificial Intelligence",
-      credits: 3,
-      description: "Introduction to machine learning and AI concepts.",
-    },
-    {
-      id: 3,
-      code: "SDEV 102",
-      name: "Cloud Computing",
-      subjectArea: "Software Development",
-      credits: 3,
-      description: "Deploy and manage applications using cloud services.",
-    },
-    {
-      id: 4,
-      code: "DBMS 103",
-      name: "Intro to DataBase Management",
-      subjectArea: "Database Management",
-      credits: 3,
-      description: "Design, organize, and query databases.",
-    },
-    {
-      id: 5,
-      code: "COMP 104",
-      name: "Computer Science 201",
-      subjectArea: "Computer Science",
-      credits: 4,
-      description: "Object oriented programming and data structures.",
-    },
-    {
-      id: 6,
-      code: "SDEV 105",
-      name: "Programming with Python",
-      subjectArea: "Software Development",
-      credits: 3,
-      description: "Core Python programming, functions, and file handling.",
-    },
-  ]);
+  const [token, setToken] = useState(() =>
+    localStorage.getItem("coursePortalToken") || sessionStorage.getItem("coursePortalToken") || "",
+  );
+  const [user, setUser] = useState(() => {
+    const storedUser = localStorage.getItem("coursePortalUser") || sessionStorage.getItem("coursePortalUser");
+    if (!storedUser) return null;
+    try { return JSON.parse(storedUser); } catch { return null; }
+  });
+  const [courses, setCourses] = useState([]);
+
+  function handleLogout() {
+    setToken("");
+    setUser(null);
+    localStorage.removeItem("coursePortalToken");
+    localStorage.removeItem("coursePortalUser");
+    sessionStorage.removeItem("coursePortalToken");
+    sessionStorage.removeItem("coursePortalUser");
+  }
+
+  function ProtectedRoute({ children }) {
+    return token ? children : <Navigate to="/SDEV-255-Project/login" replace />;
+  }
 
   //what does this do? seems to accept information from the form being passed in
   //make this display the database courses instead
 
-  function addCourse(newCourse) {
-    setCourses([...courses, { ...newCourse, id: Date.now() }]);
+  const API_BASE = import.meta.env.VITE_API_URL ||
+    (window.location.hostname === "localhost"
+      ? "http://localhost:3000/api"
+      : "https://sdev-255-project.onrender.com/api");
+
+  const authHeaders = () => ({
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  });
+
+  const normalizeCourse = (course) => ({ ...course, id: course.id || course._id });
+
+  async function api(path, options = {}) {
+    const response = await fetch(`${API_BASE}${path}`, options);
+    const data = response.status === 204 ? null : await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
+    return data;
   }
-  function updateCourse(updatedCourse) {
-    setCourses(
-      courses.map((c) => (String(c.id) === String(updatedCourse.id) ? updatedCourse : c)),
-    );
+
+  useEffect(() => {
+    api("/courses").then((data) => setCourses(data.map(normalizeCourse))).catch(console.error);
+  }, []);
+
+  async function addCourse(course) {
+    const saved = normalizeCourse(await api("/courses", {
+      method: "POST", headers: authHeaders(), body: JSON.stringify(course),
+    }));
+    setCourses((current) => [...current, saved]);
   }
+
+  async function updateCourse(course) {
+    const { id, ...fields } = course;
+    const saved = normalizeCourse(await api(`/courses/${id}`, {
+      method: "PUT", headers: authHeaders(), body: JSON.stringify(fields),
+    }));
+    setCourses((current) => current.map((item) => item.id === id ? saved : item));
+  }
+
   async function deleteCourse(id) {
-    const courseID = id
-    const response = await fetch("https://sdev-255-project.onrender.com/api/courses" + courseID,{
-      method: "DELETE"
-    })
-    if(response.ok){
-      alert("Deleted course.")
-    }
-    setCourses(courses.filter((c) => String(c.id) !== String(id)));
-  }
-
-  //unfinished attempt at getting database courses
-  
-  async function getAllCourses(){
-    const response = await fetch("https://sdev-255-project.onrender.com/api/courses")
-    const courses = await response.json()
-
-    setCourses([courses])
+    await api(`/courses/${id}`, {
+      method: "DELETE", headers: { Authorization: `Bearer ${token}` },
+    });
+    setCourses((current) => current.filter((course) => course.id !== id));
   }
   return (
     <BrowserRouter>
@@ -105,6 +95,15 @@ function App() {
             <Link className="nav-link text-white" to="/SDEV-255-Project/add-course">
               Add Course
             </Link>
+            {token ? (
+              <button className="nav-link text-white border-0 bg-transparent" type="button" onClick={handleLogout}>
+                Logout{user?.email ? ` (${user.email})` : ""}
+              </button>
+            ) : (
+              <Link className="nav-link text-white" to="/SDEV-255-Project/login">
+                Login
+              </Link>
+            )}
           </div>
         </div>
       </nav>
@@ -124,14 +123,15 @@ function App() {
           />
           <Route
             path="/SDEV-255-Project/add-course"
-            element={<AddCourse addCourse={addCourse} />}
+            element={<ProtectedRoute><AddCourse addCourse={addCourse} /></ProtectedRoute>}
           />
           <Route
             path="/SDEV-255-Project/edit-course/:id"
             element={
-              <EditCourse courses={courses} updateCourse={updateCourse} />
+              <ProtectedRoute><EditCourse courses={courses} updateCourse={updateCourse} /></ProtectedRoute>
             }
           />
+          <Route path="/SDEV-255-Project/login" element={<Login />} />
         </Routes>
       </div>
     </BrowserRouter>

@@ -8,11 +8,10 @@ function AddCourse({ addCourse }) {
   const [description, setDescription] = useState("");
   const navigate = useNavigate();
 
-  //create a post request to the server to add a new course to the database
 
-  //async function addSong(){
+  //function handling submission of course data to mongodb and returns to the course page at the end
 
-function handleSubmit(e) {
+async function handleSubmit(e) {
     e.preventDefault();
     const newCourse = {
       code,
@@ -21,27 +20,15 @@ function handleSubmit(e) {
       credits: Number(credits),
       description,
     };
-    addCourse(newCourse);
-   navigate("/SDEV-255-Project/courses");
+    try {
+      await addCourse(newCourse);
+      navigate("/SDEV-255-Project/courses");
+    } catch (error) {
+      alert(error.message);
+    }
 }
 
-//untested and unfinished add course functionality that connects to the express server
-
-  function addCourse(newCourse) {
-    const response = fetch("https://sdev-255-project.onrender.com/api/courses",{
-    method: "POST",
-    headers: {"Content-Type" : "application/json"},
-      body: JSON.stringify(newCourse)
-  })
-  if (response.ok){
-    const results = response.json()
-    alert("Course successfully added: " + results._id)
-    }
-    else{
-      alert("Error. Cannot add course.")
-      console.log(newCourse.code)
-  }
-  }
+//this represents the add course form and the javascript functionality within
 
   return (
     <div className="card course-card p-4" style={{ maxWidth: "600px" }}>
@@ -100,7 +87,7 @@ function handleSubmit(e) {
           <button type="submit" className="btn btn-turquoise">
             Create Course
           </button>
-          <Link to="/courses" className="btn btn-outline-secondary">
+          <Link to="/SDEV-255-Project/courses" className="btn btn-outline-secondary">
             Cancel
           </Link>
         </div>

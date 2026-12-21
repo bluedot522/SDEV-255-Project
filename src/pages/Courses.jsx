@@ -9,7 +9,7 @@ function Courses({ courses, deleteCourse }) {
         </Link>
       </div>
 
-{/* Please update so data is mapped to database and not the example courses */}
+{/* course data is no longer mapped from a file to the course page. all courses draw from the mongodb database */}
 
       <div className="row g-3">
         {courses.map((course) => (
